@@ -47,7 +47,8 @@ export const seoTitles = {
 export const jadeExhibitionLastModified = base.jadeExhibitionLastModified;
 export const routeLastModified = {
   ...base.routeLastModified,
-  home: "2026-10-07",
+  home: "2026-12-16",
+  kucheBath: "2026-12-16",
   businessDirectory: "2026-10-07",
   forseeLens: "2026-10-07",
   baagus: "2026-10-03",

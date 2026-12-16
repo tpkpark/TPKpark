@@ -693,6 +693,69 @@ function askTpk(locale, routeId) {
   </aside>${ai ? `<script type="application/json" id="ask-tpk-config">${safeJson(config)}</script>` : ""}<script type="module" src="/js/ask-tpk.js?v=20260915-mandarin-audio-1"></script>`;
 }
 
+// Source: KBO Puchong Kinrara, https://www.threads.com/@kbo_puchong_kinrara/post/DgtvUqik6cj
+const kboClosingTime = "2026-12-20T20:00:00+08:00";
+const kboCarnival = {
+  en: {
+    title: "KBO Year End Carnival 2026",
+    hours: "Daily 10am–8pm until Sunday, 20 December 2026",
+    location: "39G, Jalan TPK 2/8, TPK Park, Puchong",
+    offer: "Save up to 80% on selected kitchen and bathroom products, subject to KBO’s terms and stock availability.",
+    guide: "Visit the KBO showroom", directions: "Get directions", source: "KBO’s announcement"
+  },
+  ms: {
+    title: "Karnival Akhir Tahun KBO 2026",
+    hours: "Setiap hari, 10 pagi hingga 8 malam, sehingga Ahad, 20 Disember 2026",
+    location: "39G, Jalan TPK 2/8, TPK Park, Puchong",
+    offer: "Diskaun sehingga 80% untuk produk dapur dan bilik mandi terpilih, tertakluk pada terma KBO dan ketersediaan stok.",
+    guide: "Kunjungi bilik pameran KBO", directions: "Dapatkan arah", source: "Pengumuman KBO"
+  },
+  zh: {
+    title: "KBO 2026 年终嘉年华",
+    hours: "每天上午 10 时至晚上 8 时，至 2026 年 12 月 20 日（星期日）结束",
+    location: "蒲种 TPK Park（金銮工业园）· 39G, Jalan TPK 2/8",
+    offer: "指定厨卫产品低至二折，优惠以 KBO 的条款及现有库存为准。",
+    guide: "查看 KBO 蒲种展厅", directions: "路线导航", source: "查看 KBO 公告"
+  }
+};
+
+function renderKboCarnival(locale, routeId) {
+  if (!["home", "kucheBath"].includes(routeId) || Date.now() >= Date.parse(kboClosingTime)) return "";
+  const copy = kboCarnival[locale];
+  const isHome = routeId === "home";
+  const href = isHome ? routePath(locale, "kucheBath") : site[locale].pages.kucheBath.business.hasMap;
+  const source = isHome ? "" : `<a class="text-link" href="https://www.threads.com/@kbo_puchong_kinrara/post/DgtvUqik6cj">${escapeHtml(copy.source)} <span aria-hidden="true">↗</span></a>`;
+  // Keep the offer out of search snippets and hide it by default on cached pages.
+  return `<aside class="shell pt-8" id="kbo-carnival" aria-labelledby="kbo-title" data-nosnippet hidden>
+    <div class="notice">
+      <h2 class="text-xl font-bold" id="kbo-title">${escapeHtml(copy.title)}</h2>
+      <p class="mt-1 font-semibold">${escapeHtml(copy.hours)}</p>
+      <p>${escapeHtml(copy.location)}</p>
+      <p class="mt-2">${escapeHtml(copy.offer)}</p>
+      <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+        <a class="text-link" href="${escapeHtml(href)}">${escapeHtml(isHome ? copy.guide : copy.directions)} <span aria-hidden="true">${isHome ? "→" : "↗"}</span></a>
+        ${source}
+      </div>
+    </div>
+  </aside>
+  <script>
+    (() => {
+      const notice = document.getElementById("kbo-carnival");
+      const closes = Date.parse("${kboClosingTime}");
+      let timer;
+      function refresh() {
+        clearTimeout(timer);
+        const remaining = closes - Date.now();
+        notice.hidden = !(remaining > 0);
+        if (!notice.hidden) timer = setTimeout(refresh, Math.min(remaining, 2147483647));
+      }
+      refresh();
+      window.addEventListener("pageshow", refresh);
+      document.addEventListener("visibilitychange", refresh);
+    })();
+  </script>`;
+}
+
 function renderPage(locale, routeId) {
   const t = site[locale];
   const page = t.pages[routeId];
@@ -703,7 +766,7 @@ function renderPage(locale, routeId) {
   const hero = routeId === "home" ? homeHero(locale, page) : pageHero(locale, routeId, page);
   const blocks = page.blocks.map((block, index) => renderBlock(locale, routeId, page, block, index)).join("");
   const ogImage = pageImage(page, routeId);
-  const body = `${hero}${blocks}${routeId === "contact" ? "" : cta(locale, page)}`;
+  const body = `${hero}${renderKboCarnival(locale, routeId)}${blocks}${routeId === "contact" ? "" : cta(locale, page)}`;
   return `<!doctype html>
 <html lang="${localeConfig[locale].htmlLang}">
 <head>

@@ -726,7 +726,7 @@ function renderKboCarnival(locale, routeId) {
   const href = isHome ? routePath(locale, "kucheBath") : site[locale].pages.kucheBath.business.hasMap;
   const source = isHome ? "" : `<a class="text-link" href="https://www.threads.com/@kbo_puchong_kinrara/post/DgtvUqik6cj">${escapeHtml(copy.source)} <span aria-hidden="true">↗</span></a>`;
   // Keep the offer out of search snippets and hide it by default on cached pages.
-  return `<aside class="shell pt-8" id="kbo-carnival" aria-labelledby="kbo-title" data-nosnippet hidden>
+  return `<section class="shell pt-8" id="kbo-carnival" aria-labelledby="kbo-title" data-nosnippet hidden>
     <div class="notice">
       <h2 class="text-xl font-bold" id="kbo-title">${escapeHtml(copy.title)}</h2>
       <p class="mt-1 font-semibold">${escapeHtml(copy.hours)}</p>
@@ -737,7 +737,7 @@ function renderKboCarnival(locale, routeId) {
         ${source}
       </div>
     </div>
-  </aside>
+  </section>
   <script>
     (() => {
       const notice = document.getElementById("kbo-carnival");

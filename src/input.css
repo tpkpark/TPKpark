@@ -270,6 +270,8 @@ button, input, select, textarea { font: inherit; }
 .profile-role { color: var(--forest); font-weight: 800; margin: 20px 0 8px; }
 .profile-descriptor { color: rgba(16,23,19,.58); margin: 0 0 28px; }
 .profile-intro { font-size: 1.18rem; max-width: 690px; }
+.profile-linkedin { margin-top: 16px; min-height: 44px; color: var(--forest); scroll-margin-top: clamp(112px, 32vh, 320px); }
+.profile-linkedin:hover, .profile-linkedin:focus-visible { text-decoration: underline; }
 .profile-research { padding-bottom: var(--section-space); scroll-margin-top: 104px; }
 .profile-research .section-header { margin-bottom: 0; }
 .profile-research .section-number { color: #795925; }

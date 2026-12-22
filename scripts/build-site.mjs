@@ -359,6 +359,20 @@ function renderProfile(page, block) {
   </div></div></section>`;
 }
 
+function renderProfileResearch(block) {
+  const paragraphs = block.text.map(text => `<p>${escapeHtml(text)}</p>`).join("");
+  return `<section class="profile-research" id="research-interests" aria-labelledby="research-question">
+    <div class="shell"><div class="section-header">
+      <div><span class="section-number">${escapeHtml(block.kicker)}</span></div>
+      <div>
+        <h2 id="research-question">${escapeHtml(block.title)}</h2>
+        ${paragraphs}
+        <a class="button button-outline" href="https://orcid.org/0009-0000-1347-1117" target="_blank" rel="noopener noreferrer">${escapeHtml(block.linkLabel)} <span class="arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (${escapeHtml(block.newTab)})</span></a>
+      </div>
+    </div></div>
+  </section>`;
+}
+
 function renderProfileSource(locale, item) {
   const t = site[locale];
   const sourceLanguage = t.newsUi.sourceLanguages[item.sourceLanguage];
@@ -447,6 +461,7 @@ function renderBlock(locale, routeId, page, block, index) {
     case "leasingOptions": return renderLeasingOptions(locale, block.shopOnly);
     case "plans": return renderPlans(block);
     case "profile": return renderProfile(page, block);
+    case "profileResearch": return renderProfileResearch(block);
     case "profileSources": return renderProfileSources(locale, block);
     case "contact": return renderContact(locale, block);
     default: throw new Error(`Unknown block type: ${block.type}`);

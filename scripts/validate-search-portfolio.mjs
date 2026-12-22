@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
-import { localeConfig, routePath, seoTitles } from "./site-data.mjs";
+import { localeConfig, origin, routeLastModified, routePath, seoTitles } from "./site-data.mjs";
 
 const root = process.cwd();
 
@@ -41,6 +41,22 @@ test("brand pages retain brand and place ownership without becoming leasing land
     for (const term of expected.body) assert.ok(html.includes(term), `${locale} home page lost ${term}`);
     assert.doesNotMatch(seoTitles[locale].home, /for rent|disewa|出租/i, `${locale} home title became leasing-led`);
     assert.ok(html.includes(`href="${routePath(locale, "leasing")}"`), `${locale} home page lost its additive leasing path`);
+  }
+});
+
+test("the three Leadership pages link their research interests to Wong Shung Yen’s ORCID record", async () => {
+  const labels = { en: "Research interests", ms: "Minat penyelidikan", zh: "研究兴趣" };
+  const sitemap = await readFile(join(root, "sitemap.xml"), "utf8");
+  for (const [locale, label] of Object.entries(labels)) {
+    const html = await generatedPage(locale, "profile");
+    const research = html.match(/<section [^>]*id="research-interests"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(research?.includes(label) && research.includes("UTAR"), `${locale} research interests missing`);
+    assert.equal(html.split('href="https://orcid.org/0009-0000-1347-1117"').length - 1, 1);
+    assert.ok(research.includes('href="https://orcid.org/0009-0000-1347-1117"'));
+    const timeline = html.indexOf('class="timeline"');
+    assert.ok(timeline !== -1 && timeline < html.indexOf(research));
+    assert.ok(html.indexOf(research) < html.indexOf(`href="${routePath(locale, "profile")}jade-exhibition-2024/"`));
+    assert.ok(sitemap.includes(`<loc>${origin}${routePath(locale, "profile")}</loc>\n    <lastmod>${routeLastModified.profile}</lastmod>`));
   }
 });
 

@@ -29,6 +29,7 @@ import { parkMaps } from "./park-maps.mjs";
 
 const root = process.cwd();
 const locales = Object.keys(localeConfig);
+const profileLinkedInUrl = "https://www.linkedin.com/in/wong-shung-yen/";
 
 function escapeHtml(value = "") {
   return String(value)
@@ -227,7 +228,10 @@ function renderBusinessVisit(locale, block, page) {
 
 function renderTimeline(block) {
   const rows = block.items.map((item) => `<article class="timeline-row"><span class="year">${escapeHtml(item.year)}</span><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.text)}</p></article>`).join("");
-  return `<section class="section"><div class="shell">${sectionHeader(block)}<div class="timeline">${rows}</div></div></section>`;
+  const linkedIn = block.linkedInLabel
+    ? `<a id="linkedin-profile" class="text-link profile-linkedin" href="${profileLinkedInUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(block.linkedInLabel)} <span class="arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (${escapeHtml(block.newTab)})</span></a>`
+    : "";
+  return `<section class="section"><div class="shell">${sectionHeader(block)}<div class="timeline">${rows}</div>${linkedIn}</div></section>`;
 }
 
 function renderQuote(block) {
@@ -611,7 +615,7 @@ function schemas(locale, routeId, page) {
       url: profileUrl,
       image: images.portrait,
       ...(routeId === "profile" ? { mainEntityOfPage: { "@id": `${url}#webpage` } } : {}),
-      sameAs: ["https://www.linkedin.com/in/wong-shung-yen/", "https://www.imdb.com/name/nm6562891/"],
+      sameAs: [profileLinkedInUrl, "https://www.imdb.com/name/nm6562891/"],
       alumniOf: [{ "@type": "CollegeOrUniversity", name: "University of Melbourne" }],
       knowsAbout: ["Property Development", "Industrial Real Estate", "Asset Management", "Retail Clustering", "Placemaking"]
     });

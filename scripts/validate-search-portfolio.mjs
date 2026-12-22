@@ -44,6 +44,21 @@ test("brand pages retain brand and place ownership without becoming leasing land
   }
 });
 
+test("LinkedIn follows the professional background on each Leadership page", async () => {
+  const labels = { en: "View LinkedIn profile", ms: "Lihat profil LinkedIn", zh: "查看领英个人档案" };
+  const href = 'href="https://www.linkedin.com/in/wong-shung-yen/"';
+  for (const [locale, label] of Object.entries(labels)) {
+    const html = await generatedPage(locale, "profile");
+    assert.equal(html.split(href).length - 1, 1, `${locale} expected one LinkedIn link`);
+    const timeline = html.indexOf('class="timeline"');
+    const background = html.slice(timeline, html.indexOf("</section>", timeline));
+    const lastRow = background.lastIndexOf("</article>");
+    const link = background.indexOf(href);
+    assert.ok(lastRow !== -1 && link > lastRow, `${locale} LinkedIn must follow the professional background rows`);
+    assert.ok(background.slice(link, background.indexOf("</a>", link)).includes(label), `${locale} LinkedIn label mismatch`);
+  }
+});
+
 test("the three Leadership pages link their research interests to Wong Shung Yen’s ORCID record", async () => {
   const labels = { en: "Research interests", ms: "Minat penyelidikan", zh: "研究兴趣" };
   const sitemap = await readFile(join(root, "sitemap.xml"), "utf8");

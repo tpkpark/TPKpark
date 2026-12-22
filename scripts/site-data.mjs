@@ -93,6 +93,12 @@ export const profileSources = [
   ...base.profileSources
 ];
 
+const profileLinkedInLabels = {
+  en: "View LinkedIn profile",
+  ms: "Lihat profil LinkedIn",
+  zh: "查看领英个人档案"
+};
+
 const profileResearch = {
   en: {
     kicker: "Research interests",
@@ -138,9 +144,13 @@ export const site = Object.fromEntries(
         ...data.pages,
         profile: {
           ...data.pages.profile,
-          blocks: data.pages.profile.blocks.flatMap(block => block.type === "profileSources"
-            ? [{ type: "profileResearch", ...profileResearch[locale] }, block]
-            : [block])
+          blocks: data.pages.profile.blocks.flatMap(block => {
+            if (block.type === "timeline") {
+              return [{ ...block, linkedInLabel: profileLinkedInLabels[locale], newTab: profileResearch[locale].newTab }];
+            }
+            if (block.type === "profileSources") return [{ type: "profileResearch", ...profileResearch[locale] }, block];
+            return [block];
+          })
         },
         chinaPressInterview: interviewPages[locale],
         motdChinaPressFeature: motdFeaturePages[locale],

@@ -252,7 +252,7 @@ function updateSitemap(sitemap) {
   }).filter(Boolean).join("\n");
   for (const copy of Object.values(locales)) {
     const escaped = copy.profilePath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    sitemap = sitemap.replace(new RegExp(`(<loc>${origin}${escaped}<\\/loc>\\s*<lastmod>)[^<]+`), `$1${lastModified}`);
+    sitemap = sitemap.replace(new RegExp(`(<loc>${origin}${escaped}<\\/loc>\\s*<lastmod>)[^<]+`), `$1${routeLastModified.profile}`);
     const recordEscaped = copy.publicRecordPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     sitemap = sitemap.replace(new RegExp(`(<loc>${origin}${recordEscaped}<\\/loc>\\s*<lastmod>)[^<]+`), `$1${routeLastModified.publicRecord}`);
   }

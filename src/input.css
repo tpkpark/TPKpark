@@ -270,6 +270,14 @@ button, input, select, textarea { font: inherit; }
 .profile-role { color: var(--forest); font-weight: 800; margin: 20px 0 8px; }
 .profile-descriptor { color: rgba(16,23,19,.58); margin: 0 0 28px; }
 .profile-intro { font-size: 1.18rem; max-width: 690px; }
+.profile-research { padding-bottom: var(--section-space); scroll-margin-top: 104px; }
+.profile-research .section-header { margin-bottom: 0; }
+.profile-research .section-number { color: #795925; }
+.profile-research h2 { font-size: clamp(2rem, 3.8vw, 3.5rem); line-height: 1.12; }
+.profile-research h2:lang(zh) { line-height: 1.35; letter-spacing: 0; }
+.profile-research p { max-width: 65ch; margin-top: 1em; color: rgba(16,23,19,.78); }
+.profile-research .button { margin-top: 24px; max-width: 100%; text-align: center; }
+.profile-research .button:hover { color: var(--cream); background: var(--forest); }
 .profile-sources-section { background: var(--paper-deep); }
 .source-years { display: grid; gap: 52px; }
 .source-year-group { display: grid; grid-template-columns: .3fr 1.7fr; column-gap: 42px; align-items: start; }

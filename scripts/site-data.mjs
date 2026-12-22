@@ -55,7 +55,7 @@ export const routeLastModified = {
   signature: "2026-10-03",
   homeLiving: "2026-12-16",
   news: "2026-12-16",
-  profile: "2026-10-03",
+  profile: "2026-12-22",
   publicRecord: "2026-10-03",
   chinaPressInterview: "2026-09-23",
   motdChinaPressFeature: "2026-10-03",
@@ -93,6 +93,42 @@ export const profileSources = [
   ...base.profileSources
 ];
 
+const profileResearch = {
+  en: {
+    kicker: "Research interests",
+    title: "How does a working industrial park become a business destination?",
+    text: [
+      "Wong Shung Yen’s research interests have developed alongside three decades of professional experience in Malaysia’s property industry.",
+      "His academic research at Universiti Tunku Abdul Rahman (UTAR) explores how the physical environment, private management and the clustering of businesses shape the way people experience an established industrial estate.",
+      "His particular interests include industrial park renewal, place management, servicescape, business clustering and destination recognition."
+    ],
+    linkLabel: "View ORCID research profile",
+    newTab: "Opens in a new tab"
+  },
+  ms: {
+    kicker: "Minat penyelidikan",
+    title: "Bagaimanakah taman perindustrian yang masih beroperasi boleh menjadi destinasi perniagaan?",
+    text: [
+      "Pengalaman selama tiga dekad dalam industri hartanah Malaysia membentuk minat Wong Shung Yen terhadap penyelidikan.",
+      "Penyelidikan beliau di Universiti Tunku Abdul Rahman (UTAR) meneliti bagaimana persekitaran fizikal, pengurusan oleh pihak swasta dan pengelompokan perniagaan mempengaruhi pengalaman orang ramai di taman perindustrian yang telah lama dibangunkan.",
+      "Bidang tumpuan beliau merangkumi pembaharuan taman perindustrian, pengurusan tempat, persekitaran perkhidmatan (servicescape), pengelompokan perniagaan dan cara orang ramai mengenali sesuatu kawasan sebagai destinasi perniagaan."
+    ],
+    linkLabel: "Lihat profil penyelidik di ORCID",
+    newTab: "Dibuka dalam tab baharu"
+  },
+  zh: {
+    kicker: "研究兴趣",
+    title: "工业园如何在维持生产活动的同时，成为人们专程到访的商业目的地？",
+    text: [
+      "黄松延的研究兴趣源于他在马来西亚房地产业三十年的实践经验。",
+      "他在拉曼大学（UTAR）的研究探讨园区的实体环境、私营企业主导的管理方式和商家集聚如何影响人们在成熟工业园里的体验。",
+      "他关注的课题包括工业园更新、场所管理、服务场景、商业集群，以及人们如何将一个地方视为商业目的地。"
+    ],
+    linkLabel: "查看 ORCID 研究者档案",
+    newTab: "在新标签页中打开"
+  }
+};
+
 export const site = Object.fromEntries(
   Object.entries(base.site).map(([locale, data]) => [
     locale,
@@ -100,6 +136,12 @@ export const site = Object.fromEntries(
       ...data,
       pages: {
         ...data.pages,
+        profile: {
+          ...data.pages.profile,
+          blocks: data.pages.profile.blocks.flatMap(block => block.type === "profileSources"
+            ? [{ type: "profileResearch", ...profileResearch[locale] }, block]
+            : [block])
+        },
         chinaPressInterview: interviewPages[locale],
         motdChinaPressFeature: motdFeaturePages[locale],
         happivilles: happivillesProfiles[locale],
